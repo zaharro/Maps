@@ -128,5 +128,4 @@ class MapFragment : SupportMapFragment(), OnMapReadyCallback {
             ).show()
         }
     }
-
 }

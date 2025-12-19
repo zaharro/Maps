@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<navigation xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/main_nav_graph"
+    app:startDestination="@id/mapFragment">
+
+    <fragment
+        android:id="@+id/mapFragment"
+        android:name="com.example.maps.MapFragment"
+        android:label="MapFragment" />
+    <fragment
+        android:id="@+id/cityListFragment"
+        android:name="com.example.maps.CityListFragment"
+        android:label="CityListFragment">
+        <action
+            android:id="@+id/action_cityListFragment_to_cityDetailFragment"
+            app:destination="@id/cityDetailFragment" />
+        <argument
+            android:name="city"
+            app:argType="com.example.maps.City" />
+        <action
+            android:id="@+id/action_cityListFragment_to_mapFragment"
+            app:destination="@id/mapFragment" />
+    </fragment>
+    <fragment
+        android:id="@+id/cityDetailFragment"
+        android:name="com.example.maps.CityDetailFragment"
+        android:label="CityDetailFragment">
+        <argument
+            android:name="city"
+            app:argType="com.example.maps.City" />
+
+    </fragment>
+
+    <action
+        android:id="@+id/action_global_cityDetailFragment"
+        app:destination="@id/cityDetailFragment"
+        app:enterAnim="@anim/slide_in_right"
+        app:exitAnim="@anim/slide_out_left"
+        app:popEnterAnim="@anim/slide_in_left"
+        app:popExitAnim="@anim/slide_out_right" />
+
+</navigation>

@@ -1,8 +1,8 @@
 plugins {
     alias(libs.plugins.android.application)
     alias(libs.plugins.kotlin.android)
+    id("androidx.navigation.safeargs.kotlin")
     alias(libs.plugins.google.android.libraries.mapsplatform.secrets.gradle.plugin)
-
 }
 
 android {
@@ -21,6 +21,9 @@ android {
 
         val mapsApiKey = project.properties["MAPS_API_KEY"] as String? ?: ""
         resValue("string", "google_maps_key", mapsApiKey)
+
+        val weatherApiKey = project.properties["WEATHER_API_KEY"] as String? ?: ""
+        buildConfigField("String", "WEATHER_API_KEY", "\"$weatherApiKey\"")
     }
 
     buildTypes {
@@ -41,6 +44,7 @@ android {
     }
     buildFeatures {
         viewBinding = true
+        android.buildFeatures.buildConfig = true
     }
 }
 
@@ -54,7 +58,7 @@ dependencies {
     androidTestImplementation(libs.androidx.junit)
     androidTestImplementation(libs.androidx.espresso.core)
 
-//https://developer.android.com/guide/navigation
+
     val nav_version = "2.9.6"
 // Views/Fragments integration
     implementation("androidx.navigation:navigation-fragment:${nav_version}")
@@ -62,8 +66,25 @@ dependencies {
 // Feature module support for Fragments
     implementation("androidx.navigation:navigation-dynamic-features-fragment:${nav_version}")
 
-
+// Для определения местоположения
     implementation("com.google.android.gms:play-services-maps:18.2.0")
-    implementation("com.google.android.gms:play-services-location:21.0.1")// Для определения местоположения
+    implementation("com.google.android.gms:play-services-location:21.0.1")
+
+    // Retrofit для запросов по API
+    implementation("com.squareup.retrofit2:retrofit:2.9.0")
+    implementation("com.squareup.retrofit2:converter-gson:2.9.0")
+    implementation("com.google.code.gson:gson:2.10.1")
+
+    // Picasso для загрузки иконок погоды
+    implementation("com.squareup.picasso:picasso:2.71828")
+
+    // Lifecycle for ViewModel, LiveData
+    implementation("androidx.lifecycle:lifecycle-viewmodel-ktx:2.7.0")
+    implementation("androidx.lifecycle:lifecycle-livedata-ktx:2.7.0")
+    implementation("androidx.lifecycle:lifecycle-runtime-ktx:2.7.0")
+
+    implementation("androidx.core:core-splashscreen:1.2.0")
+
 }
+
 
